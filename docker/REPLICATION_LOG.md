@@ -108,7 +108,8 @@ GMPC follows the butterfly closely, NMPC shows small overshoots, and FBC diverge
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2024/repos/Garyandtang__GMPC-Tracking-Control
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/Garyandtang__GMPC-Tracking-Control.git
+cd Garyandtang__GMPC-Tracking-Control
 docker build --progress=plain -t osrr/garyandtang__gmpc-tracking-control:demo .
 docker run --rm --cpus=3 --name osrr_gmpc -v $PWD/out:/out osrr/garyandtang__gmpc-tracking-control:demo
 # faster: -e QUICK=1 -e MC_NUM=1  (about 2 min); more Monte Carlo runs: -e MC_NUM=50
